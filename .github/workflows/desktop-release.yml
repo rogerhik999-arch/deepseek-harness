@@ -192,6 +192,8 @@ jobs:
           security unlock-keychain -p ci-keychain-pass "$RUNNER_TEMP/dsh-signing.keychain-db" || true
           P="$GITHUB_WORKSPACE/apps/desktop/.desktop-build/targets/mac-arm64"
           pnpm run build:official
+          # Official chain compiles the mac/win native addons right after build:official.
+          pnpm run build:native --arch arm64
           pnpm run release:pack --family dsh --out "$P/packed/dsh"
           pnpm --dir apps/desktop-host pack --pack-destination "$P/packed/dsh"
           pnpm run release:pack --family vendor --out "$P/packed/vendor"
