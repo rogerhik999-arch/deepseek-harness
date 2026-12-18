@@ -323,8 +323,13 @@ jobs:
           DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN=https://download.deepseek.com
           '@ | Out-File -Encoding utf8NoBOM apps/desktop/.env.windows
 
+      # VS 18 (MSVC 14.52) hard-errors on <experimental/coroutine> (STL1011), which the
+      # LibreOffice Kit frame-forwarding SDK headers still include; CL adds the silencing
+      # define to every cl invocation of the packaging step without patching upstream sources.
       - name: Package the win-x64 unsigned release
         shell: pwsh
+        env:
+          CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
         run: pnpm run package:desktop:win:x64:unsigned
 
       - name: Collect installer artifacts
@@ -415,6 +420,7 @@ jobs:
           cat > apps/desktop/.env.linux <<'EOF'
           DSH_DESKTOP_APP_ID=com.deepseek.harness
           DSH_DESKTOP_AUTO_UPDATE_ENV=test
+          DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN=https://download.deepseek.com
           EOF
 
       - name: Package the linux-x64 release
