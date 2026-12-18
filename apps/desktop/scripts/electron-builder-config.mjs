@@ -272,7 +272,14 @@ export function createElectronBuilderConfig(
       executableArgs: [],
       icon: fileURLToPath(new URL('../resources/icon-windows.png', import.meta.url)),
       category: 'Development',
-      target: ['AppImage'],
+      // Fork addition: the mesh fleet installs through dpkg, so the deb target
+      // rides alongside upstream's AppImage-only default.
+      target: ['AppImage', 'deb'],
+    },
+    deb: {
+      // electron-builder requires a maintainer identity for Debian control metadata.
+      maintainer: 'DeepSeek Harness Packaging <dsh-package@localhost>',
+      priority: 'optional',
     },
     nsis: {
       uninstallDisplayName: '${productName}',
