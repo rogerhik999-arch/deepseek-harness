@@ -4,6 +4,7 @@
   "version": "0.3.0-rc.4",
   "private": true,
   "license": "MIT",
+  "homepage": "https://deepseek-harness.github.io/deepseek-harness/",
   "author": {
     "name": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd."
   },
