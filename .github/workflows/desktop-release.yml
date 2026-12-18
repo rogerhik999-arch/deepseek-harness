@@ -419,8 +419,8 @@ jobs:
         run: |
           cat > apps/desktop/.env.linux <<'EOF'
           DSH_DESKTOP_APP_ID=com.deepseek.harness
-          DSH_DESKTOP_AUTO_UPDATE_ENV=test
-          DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN=https://download.deepseek.com
+          DSH_DESKTOP_AUTO_UPDATE_ENV=production
+          DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN=https://download.deepseek.com
           EOF
 
       - name: Package the linux-x64 release
