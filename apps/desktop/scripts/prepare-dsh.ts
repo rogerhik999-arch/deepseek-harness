@@ -192,7 +192,13 @@ async function main(): Promise<void> {
         async () => { buildCuaAnimator(DSH_OUTPUT_ROOT, target) })
     }
     if (target.platform === 'darwin' && process.env.DSH_DESKTOP_UNSIGNED !== '1') {
-      readCuaApplication(join(DSH_OUTPUT_ROOT, 'node_modules/@deepseek-ai/dsh-cua-macos/native/bin', `darwin-${target.arch}`))
+      // Fork: the self-signed build skips the Developer-ID-gated CUA helper
+      // (DSH_SKIP_CUA_HELPER_BUILD=1). The runtime signing steps below tolerate a
+      // missing CUA bundle (an empty bundle set is a no-op), so only this hard
+      // structural read is guarded.
+      if (process.env.DSH_SKIP_CUA_HELPER_BUILD !== '1') {
+        readCuaApplication(join(DSH_OUTPUT_ROOT, 'node_modules/@deepseek-ai/dsh-cua-macos/native/bin', `darwin-${target.arch}`))
+      }
       const cacheDirectory = resolveMacOSSignatureCacheDirectory(process.env, BUILD_PATHS.root)
       await packagingStep(process.env.DSH_DESKTOP_PACKAGING_RUN_DIR, 'sign:dsh-native', () => signMacOSRuntime(DSH_OUTPUT_ROOT, resolveDesktopAppId(process.env), resolveMacOSSigningEnvironment(process.env), target.arch, cacheDirectory))
       await packagingStep(process.env.DSH_DESKTOP_PACKAGING_RUN_DIR, 'sign:primary-native', () => signMacOSRuntime(join(RUNTIME_ROOT, 'primary-runtime'), resolveDesktopAppId(process.env), resolveMacOSSigningEnvironment(process.env), target.arch, cacheDirectory, 'primary'))
