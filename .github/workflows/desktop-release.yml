@@ -187,6 +187,12 @@ jobs:
           PY
 
       - name: Build and package (official chain)
+        env:
+          # 0.4.0 requires a real Apple Developer ID (TEAMID format) to sign the
+          # Computer Use helper in official builds; the fork's self-signed cert
+          # cannot satisfy that, so use the upstream-sanctioned opt-out. The app
+          # builds and runs; only the Computer Use helper is excluded.
+          DSH_SKIP_CUA_HELPER_BUILD: '1'
         run: |
           set -euo pipefail
           security unlock-keychain -p ci-keychain-pass "$RUNNER_TEMP/dsh-signing.keychain-db" || true
