@@ -268,7 +268,11 @@ export function createElectronBuilderConfig(
       syncDesktopName: true,
       executableName: 'deepseek-harness',
       executableArgs: [],
-      icon: fileURLToPath(new URL('../resources/icon-windows.png', import.meta.url)),
+      // Fork fix (restores e4905575e3, regressed by upstream's single-PNG icon):
+      // a single oversized hicolor icon (1024x1024) is missed by some icon theme
+      // lookups and the desktop shows no icon; the size-named directory installs
+      // the full hicolor set 16-512, which themes resolve reliably.
+      icon: fileURLToPath(new URL('../resources/icons', import.meta.url)),
       category: 'Development',
       // Fork addition: the mesh fleet installs through dpkg, so the deb target
       // rides alongside upstream's AppImage-only default.
